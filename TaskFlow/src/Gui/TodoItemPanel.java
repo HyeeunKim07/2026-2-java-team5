@@ -91,7 +91,19 @@ public class TodoItemPanel extends JPanel {
         doneCheckBox.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
 
         // 2. 할 일 내용
-        contentLabel = new JLabel(todo.getContent());
+
+        // 긴 Todo 내용은 앞 15글자만 표시
+        String todoContent = todo.getContent();
+
+        String displayContent = todoContent.length() > 15
+                ? todoContent.substring(0, 15) + "…"
+                : todoContent;
+
+        contentLabel = new JLabel(displayContent);
+
+        // 마우스를 올리면 전체 내용 표시
+        contentLabel.setToolTipText(todoContent);
+
 
         // 3. 날짜 및 시간
         dateTimeLabel = new JLabel(formatDateTime());
@@ -154,9 +166,16 @@ public class TodoItemPanel extends JPanel {
         popupMenu.add(deleteItem);
 
         // 메뉴 버튼 클릭 시 팝업 메뉴 표시
-        menuButton.addActionListener(e ->
-                popupMenu.show(menuButton, 0, menuButton.getHeight())
-        );
+        // Todo 메뉴에도 현재 패널의 테마 색상 적용
+        menuButton.addActionListener(e -> {
+            Color color = getBackground();
+
+            popupMenu.setBackground(color);
+            editItem.setBackground(color);
+            deleteItem.setBackground(color);
+
+            popupMenu.show(menuButton, 0, menuButton.getHeight());
+        });
 
         // 5. 컴포넌트 배치
         add(doneCheckBox, BorderLayout.WEST);
@@ -268,7 +287,7 @@ public class TodoItemPanel extends JPanel {
         if (days > 0) {
             return "D-" + days;
         } else if (days == 0) {
-            return "D-Day";
+            return "";
         } else {
             return "D+" + (-days);
         }

@@ -27,7 +27,19 @@ public class ProjectItemPanel extends JPanel {
         setMaximumSize(new Dimension(Integer.MAX_VALUE, 48));
         setBorder(BorderFactory.createEmptyBorder(4, 8, 4, 8));
 
-        nameButton = new JButton(project.getName());
+
+        // 긴 프로젝트 이름은 앞 10글자만 표시
+        String projectName = project.getName();
+
+        String displayName = projectName.length() > 10
+                ? projectName.substring(0, 10) + "…"
+                : projectName;
+
+        nameButton = new JButton(displayName);
+
+        // 마우스를 올리면 프로젝트 이름 전체 표시
+        nameButton.setToolTipText(projectName);
+
         nameButton.setBorderPainted(false);
         nameButton.setContentAreaFilled(false);
         nameButton.addActionListener(e -> onSelect.run());

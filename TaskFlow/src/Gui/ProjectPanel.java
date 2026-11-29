@@ -297,11 +297,15 @@ public class ProjectPanel extends JPanel {
                 count++;
             }
 
-            // 검색 결과가 없을 경우 안내 문구 표시
-            if (count == 0) {
-                todoList.add(new JLabel("검색 결과가 없습니다."));
-            }
 
+            // Todo가 없는 경우와 검색 결과가 없는 경우 구분
+            if (count == 0) {
+                if (allTodos.isEmpty()) {
+                    todoList.add(new JLabel("해당 프로젝트에 등록된 할 일이 없습니다."));
+                } else {
+                    todoList.add(new JLabel("검색 결과가 없습니다."));
+                }
+            }
 
             detailPanel.add(new JScrollPane(todoList), BorderLayout.CENTER);
         }
