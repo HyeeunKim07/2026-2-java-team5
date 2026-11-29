@@ -177,7 +177,7 @@ public class TodoPanel extends JPanel {
 
         // 상단 영역 배치
         headerPanel.add(dateLabel, BorderLayout.WEST);
-        headerPanel.add(searchPanel, BorderLayout.EAST);
+        headerPanel.add(searchPanel, BorderLayout.CENTER);
 
         add(headerPanel, BorderLayout.NORTH);
 

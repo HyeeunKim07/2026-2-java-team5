@@ -233,7 +233,12 @@ public class MainFrame extends JFrame {
         // 8. 초기 화면 설정
         cardLayout.show(cardPanel, "Calendar");
 
-        setSize(1100, 700);
+        // 프로그램 시작 크기를 넓게 설정
+        setSize(1280, 720);
+
+        // 창을 너무 작게 줄이지 못하도록 최소 크기 지정
+        setMinimumSize(new Dimension(1280, 700));
+
         setLocationRelativeTo(null);
         // 이전에 저장한 테마 불러오기
         loadThemeSettings();
