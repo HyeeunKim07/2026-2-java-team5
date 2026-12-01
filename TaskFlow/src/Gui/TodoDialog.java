@@ -432,6 +432,48 @@ public class TodoDialog {
                 }
             }
 
+            // 프로젝트 마감일보다 Todo 날짜가 늦으면 확인창 표시
+            if (date != null) {
+                StringBuilder warning = new StringBuilder();
+
+                for (String name : projectTags) {
+                    Project project = projectManager.findProject(name);
+
+                    if (project == null || project.getDeadLine() == null) {
+                        continue;
+                    }
+
+                    long daysLate = java.time.temporal.ChronoUnit.DAYS.between(
+                            project.getDeadLine().toLocalDate(), date
+                    );
+
+                    if (daysLate > 0) {
+                        warning.append("'").append(content)
+                                .append("' 할 일이 '").append(name)
+                                .append("' 프로젝트 마감일보다 ")
+                                .append(daysLate).append("일 늦습니다.\n");
+                    }
+                }
+
+                // 마감일을 넘긴 프로젝트가 있을 때만 경고
+                if (warning.length() > 0) {
+                    warning.append("\n그래도 저장할까요?");
+
+                    int result = JOptionPane.showConfirmDialog(
+                            dialog,
+                            warning.toString(),
+                            "프로젝트 마감일 확인",
+                            JOptionPane.YES_NO_OPTION,
+                            JOptionPane.WARNING_MESSAGE
+                    );
+
+                    // 아니요를 누르면 저장하지 않고 입력창 유지
+                    if (result != JOptionPane.YES_OPTION) {
+                        return;
+                    }
+                }
+            }
+
             if (isEdit) {
                 editingTodo.setContent(content);
                 editingTodo.setDate(date);
